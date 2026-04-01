@@ -1,0 +1,21 @@
+
+services:
+  database:
+    restart: always
+    image: mariadb:12.2.2-ubi
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DATABASE_PASSWORD}
+    volumes:
+      - database_data:/var/lib/mysql:rw
+  api:
+    image: shinsenter/symfony:dev-php8.5
+    ports:
+      - 80:80
+    depends_on:
+      - database
+    volumes:
+      - ./be:/var/www/html
+
+
+volumes:
+  database_data:
