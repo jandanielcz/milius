@@ -19,7 +19,7 @@ final class TaskController extends AbstractController
     #[Route('/tasks', name: 'app_task_list', methods: ['GET'])]
     public function index(TaskRepository $taskRepository): JsonResponse
     {
-        $tasks = $taskRepository->findAll();
+        $tasks = $taskRepository->findBy([], ['createdAt' => 'DESC']);
 
         return $this->json([
             'count' => count($tasks),

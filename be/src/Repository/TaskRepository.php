@@ -18,6 +18,7 @@ class TaskRepository extends ServiceEntityRepository
 
     public function add(Task $task): Task
     {
+        $task->setCreatedAt(new \DateTimeImmutable());
         $this->getEntityManager()->persist($task);
         $this->getEntityManager()->flush();
 

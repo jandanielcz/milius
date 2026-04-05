@@ -27,6 +27,9 @@ class Task
     #[ORM\Column(type: 'string', enumType: Priority::class)]
     private ?Priority $priority = null;
 
+    #[ORM\Column]
+    private ?\DateTimeImmutable $createdAt = null;
+
     public function getId(): ?Uuid
     {
         return $this->id;
@@ -64,6 +67,18 @@ class Task
     public function setPriority(?Priority $priority): Task
     {
         $this->priority = $priority;
+
+        return $this;
+    }
+
+    public function getCreatedAt(): ?\DateTimeImmutable
+    {
+        return $this->createdAt;
+    }
+
+    public function setCreatedAt(\DateTimeImmutable $createdAt): static
+    {
+        $this->createdAt = $createdAt;
 
         return $this;
     }
