@@ -4,7 +4,7 @@ import {RouterLink} from "vue-router";
 </script>
 
 <template>
-  <RouterLink to="/create" class="createTaskButton">ADD</RouterLink>
+  <RouterLink to="/create" class="createTaskButton">Add</RouterLink>
 </template>
 
 <style scoped>
@@ -17,9 +17,11 @@ import {RouterLink} from "vue-router";
     text-align: center;
     color: black;
     line-height: 64px;
+    background-color: var(--accent);
+
 
     &:hover {
-      background-color: var(--accent);
+
     }
   }
 </style>
