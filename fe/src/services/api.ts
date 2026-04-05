@@ -1,6 +1,11 @@
+const baseUrl = 'http://127.0.0.1/'
+const commonHeaders = {
+    'Accept': 'application/json',
+    'Content-Type': 'application/json'
+}
 
 const fetchAll = async () => {
-    const url = "http://127.0.0.1/tasks";
+    const url = `${baseUrl}tasks`;
     try {
         const response = await fetch(url);
         if (!response.ok) {
@@ -15,15 +20,12 @@ const fetchAll = async () => {
 }
 
 const add = async (newTask: Task) => {
-    const url = "http://127.0.0.1/tasks";
+    const url = `${baseUrl}tasks`;
     try {
         const response = await fetch(url, {
             method: "POST",
             body: JSON.stringify(newTask),
-            headers: {
-                'Accept': 'application/json',
-                'Content-Type': 'application/json'
-            }
+            headers: commonHeaders
         });
         if (!response.ok) {
             throw new Error(`Response status: ${response.status}`);
@@ -36,17 +38,14 @@ const add = async (newTask: Task) => {
 }
 
 const update = async (newTask: Task) => {
-    const url = `http://127.0.0.1/tasks/${newTask.id}`;
+    const url = `${baseUrl}tasks/${newTask.id}`;
     const body = Object.assign({}, newTask)
     delete body.id
     try {
         const response = await fetch(url, {
             method: "PUT",
             body: JSON.stringify(body),
-            headers: {
-                'Accept': 'application/json',
-                'Content-Type': 'application/json'
-            }
+            headers: commonHeaders
         });
         if (!response.ok) {
             throw new Error(`Response status: ${response.status}`);
@@ -59,14 +58,11 @@ const update = async (newTask: Task) => {
 }
 
 const deleteTask = async (id: String) => {
-    const url = `http://127.0.0.1/tasks/${id}`;
+    const url = `${baseUrl}tasks/${id}`;
     try {
         const response = await fetch(url, {
             method: "DELETE",
-            headers: {
-                'Accept': 'application/json',
-                'Content-Type': 'application/json'
-            }
+            headers: commonHeaders
         });
         if (!response.ok) {
             throw new Error(`Response status: ${response.status}`);
@@ -86,7 +82,7 @@ export type Task = {
 }
 
 type TasksResponse = {
-    count: Number,
+    count: number,
     items: Task[],
 }
 
