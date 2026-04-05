@@ -25,7 +25,8 @@ import {useMiliusStore} from "@/stores/milius.ts";
       {{ task.content }}
     </p>
     <div class="actions">
-      <button @click="del(task  .id)">DEL</button> CHANGE
+      <button @click="del(task  .id)" class="danger">Delete</button>
+      <button>Change</button>
     </div>
   </div>
 </template>
@@ -59,8 +60,12 @@ import {useMiliusStore} from "@/stores/milius.ts";
     }
 
     & .actions {
-      margin: 5px;
       text-align: right;
+
+      & button {
+        margin-left: 3px;
+        margin-right: 3px;
+      }
     }
 
     &.lower {
