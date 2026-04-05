@@ -35,6 +35,29 @@ const add = async (newTask: Task) => {
     }
 }
 
+const update = async (newTask: Task) => {
+    const url = `http://127.0.0.1/tasks/${newTask.id}`;
+    const body = Object.assign({}, newTask)
+    delete body.id
+    try {
+        const response = await fetch(url, {
+            method: "PUT",
+            body: JSON.stringify(body),
+            headers: {
+                'Accept': 'application/json',
+                'Content-Type': 'application/json'
+            }
+        });
+        if (!response.ok) {
+            throw new Error(`Response status: ${response.status}`);
+        }
+
+        return await response.json() as Task
+    } catch (error) {
+        console.error(error.message);
+    }
+}
+
 const deleteTask = async (id: String) => {
     const url = `http://127.0.0.1/tasks/${id}`;
     try {
@@ -67,4 +90,4 @@ type TasksResponse = {
     items: Task[],
 }
 
-export {fetchAll, add, deleteTask}
+export {fetchAll, add, deleteTask, update}

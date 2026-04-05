@@ -2,6 +2,9 @@
 
 import {deleteTask, type Task as TaskType} from "@/services/api.ts";
 import {useMiliusStore} from "@/stores/milius.ts";
+import {useRouter} from "vue-router";
+
+const router = useRouter()
 
   defineProps<{
     task: TaskType,
@@ -15,6 +18,10 @@ import {useMiliusStore} from "@/stores/milius.ts";
     }
   }
 
+  const navigateToEdit = async (id: String) => {
+    await router.push({name: "edit", params: {id: id}})
+  }
+
 
 </script>
 
@@ -25,8 +32,8 @@ import {useMiliusStore} from "@/stores/milius.ts";
       {{ task.content }}
     </p>
     <div class="actions">
-      <button @click="del(task  .id)" class="danger">Delete</button>
-      <button>Change</button>
+      <button @click="del(task.id)" class="danger">Delete</button>
+      <button @click="navigateToEdit(task.id)">Change</button>
     </div>
   </div>
 </template>

@@ -22,6 +22,18 @@ const useMiliusStore = defineStore('milius', () => {
         tasks.value.unshift(newTask)
     }
 
+    const updateTask = (task: Task) => {
+        removeTaskById(task.id)
+        addTask(task)
+    }
+
+    const getTaskById = (id: String) => {
+
+        return tasks.value.find((oneTask: Task) => {
+            return oneTask.id == id
+        })
+    }
+
     const getTasks = () => {
 
         return tasks.value.filter((oneTask: Task) => {
@@ -39,7 +51,10 @@ const useMiliusStore = defineStore('milius', () => {
         formValues.value = structuredClone(defaultFormValues)
     }
 
-    return {tasks, getTasks, pushTasks, formValues, resetForm, addTask, tasksFetchedInitially, removeTaskById, filterValues}
+    return {
+        tasks, getTasks, pushTasks, formValues, resetForm, addTask, tasksFetchedInitially,
+        removeTaskById, filterValues, getTaskById, updateTask
+    }
 })
 
 const defaultFormValues = {
