@@ -1,4 +1,4 @@
-/.env
+
 .idea
 
 # prettier caches are placed on top level of monorepo

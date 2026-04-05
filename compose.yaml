@@ -6,7 +6,7 @@ services:
     ports:
      - 3306:3306
     environment:
-      MARIADB_ROOT_PASSWORD: ${DATABASE_PASSWORD}
+      MARIADB_ROOT_PASSWORD: HERE
       MYSQL_DATABASE: milius
     volumes:
       - database_data:/var/lib/mysql:rw
