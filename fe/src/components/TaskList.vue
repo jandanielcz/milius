@@ -14,9 +14,9 @@
 </script>
 
 <template>
-<div :class="{taskList: true, empty: store.tasks.length == 0}">
-  <Note v-for="t in store.tasks" :task="t" :key="t.id" />
-  <p v-if="store.tasks.length == 0">
+<div :class="{taskList: true, empty: store.getTasks().length == 0}">
+  <Note v-for="t in store.getTasks()" :task="t" :key="t.id" />
+  <p v-if="store.getTasks().length == 0">
     So empty! <RouterLink to="/create" class="createTaskButton">Add task?</RouterLink>
   </p>
 </div>

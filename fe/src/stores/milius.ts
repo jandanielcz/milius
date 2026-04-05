@@ -7,6 +7,9 @@ const useMiliusStore = defineStore('milius', () => {
     const tasks: Ref<Task[]> = ref([])
     const filtered = ref(null)
     const tasksFetchedInitially = ref(false)
+    const filterValues = ref(
+        {lower: true, normal: true, higher: true}
+    )
 
     const formValues = ref(structuredClone(defaultFormValues))
 
@@ -20,7 +23,10 @@ const useMiliusStore = defineStore('milius', () => {
     }
 
     const getTasks = () => {
-        return filtered
+
+        return tasks.value.filter((oneTask: Task) => {
+            return filterValues.value[oneTask.priority] == true
+        })
     }
 
     const removeTaskById = (id: String) => {
@@ -33,7 +39,7 @@ const useMiliusStore = defineStore('milius', () => {
         formValues.value = structuredClone(defaultFormValues)
     }
 
-    return {tasks, getTasks, pushTasks, formValues, resetForm, addTask, tasksFetchedInitially, removeTaskById}
+    return {tasks, getTasks, pushTasks, formValues, resetForm, addTask, tasksFetchedInitially, removeTaskById, filterValues}
 })
 
 const defaultFormValues = {
