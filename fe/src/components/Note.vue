@@ -1,0 +1,65 @@
+<script setup lang="ts">
+
+import {deleteTask, type Task as TaskType} from "@/services/api.ts";
+import {useMiliusStore} from "@/stores/milius.ts";
+
+  defineProps<{
+    task: TaskType,
+  }>()
+
+  const del = (id: String) => {
+    if (window.confirm("Really delete task?")) {
+      deleteTask(id)
+      const store = useMiliusStore();
+      store.removeTaskById(id)
+    }
+  }
+
+
+</script>
+
+<template>
+  <div :class="{ note: true, titleOnly: task.content == null, lower: task.priority == 'lower', higher: task.priority == 'higher' }">
+    <h3>{{ task.title }}</h3>
+    <p>
+      {{ task.content }}
+    </p>
+    <div class="actions">
+      <button @click="del(task  .id)">DEL</button> CHANGE
+    </div>
+  </div>
+</template>
+
+<style scoped>
+  .note {
+    width: 15rem;
+    height: 15rem;
+    border: 4px solid black;
+    box-shadow: 4px 4px 0 black;
+    background-color: #ede82a;
+
+    display: grid;
+    grid-template-rows: auto auto 32px;
+
+    & h3 {
+      margin: 5px 5px;
+    }
+
+    & p {
+      margin: 5px;
+      text-align: center;
+    }
+
+    & .actions {
+      margin: 5px;
+      text-align: right;
+    }
+
+    &.lower {
+      background-color: #dfd9d9;
+    }
+    &.higher {
+      background-color: #e18441;
+    }
+  }
+</style>

@@ -1,0 +1,42 @@
+:root {
+    --accent: #9866c1;
+    --error: #cd0f1d;
+}
+
+body {
+    background: white;
+    font-family: Avenir, Montserrat, Corbel, 'URW Gothic', source-sans-pro, sans-serif;
+    font-weight: normal;
+}
+
+a {
+    text-decoration: none;
+}
+
+.wrapper {
+    display: grid;
+    grid-template-columns: 100px auto;
+    grid-auto-rows: auto;
+    gap: 20px;
+    min-height: 100vh;
+}
+
+aside {
+    grid-column: 1 / 2;
+    grid-row: 1 / 2;
+
+    display: grid;
+    grid-template-rows: 100px auto 100px;
+
+    justify-content: center;
+
+
+    & nav {
+        grid-row: 3/4;
+    }
+}
+
+main {
+    grid-column: 2 / 3;
+    grid-row: 1 / 2;
+}
