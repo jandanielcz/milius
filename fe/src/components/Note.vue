@@ -19,9 +19,9 @@ import {useMiliusStore} from "@/stores/milius.ts";
 </script>
 
 <template>
-  <div :class="{ note: true, titleOnly: task.content == null, lower: task.priority == 'lower', higher: task.priority == 'higher' }">
+  <div :class="{ note: true, titleOnly: task.content == '', lower: task.priority == 'lower', higher: task.priority == 'higher' }">
     <h3>{{ task.title }}</h3>
-    <p>
+    <p v-if="task.content">
       {{ task.content }}
     </p>
     <div class="actions">
@@ -40,6 +40,14 @@ import {useMiliusStore} from "@/stores/milius.ts";
 
     display: grid;
     grid-template-rows: auto auto 32px;
+
+    &.titleOnly {
+      & h3 {
+        grid-row: 1/3;
+        align-self: center;
+        text-align: center;
+      }
+    }
 
     & h3 {
       margin: 5px 5px;
