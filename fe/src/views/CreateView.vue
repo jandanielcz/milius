@@ -40,7 +40,7 @@ const titleValid = () => {
     <h1>Add task</h1>
     <form action="">
       <div class="row">
-        <label for="title">Title:</label>
+        <label for="title">Title<span>*</span>:</label>
         <input type="text" id="title" v-model="store.formValues.title" ref="title-input">
         <p class="error" v-if="!titleValid()">Longer title is required.</p>
       </div>
@@ -113,9 +113,15 @@ input[type="submit"] {
 }
 
 p.error {
-  color: var(--error);
+  color: var(--accent);
   font-size: 90%;
   margin: 0;
+}
+
+label span {
+  font-size: 150%;
+  font-weight: bold;
+  color: var(--accent);
 }
 
 </style>
