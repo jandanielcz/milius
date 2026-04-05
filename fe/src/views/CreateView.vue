@@ -7,6 +7,7 @@ import TaskForm from "@/components/TaskForm.vue";
 const store = useMiliusStore();
 const router = useRouter();
 
+store.resetForm()
 
 const submit = async () => {
 
